@@ -1,22 +1,19 @@
-// 1. Word Bank with Categories
+// 1. Your Specific Word Bank
 const wordBank = {
-        easy: ["car", "sun", "hello", "bye", "paper", "ball", "play", "pen", "moon", "copy", "grade", "light", "can", "wifi", "mud"],
-
-    medium: ["summer", "burn", "winter", "spring", "chat", "porche", "clone", "repo", "material", "colors", "earth", "coffee", "github", "keyboard", "mouse" ],
-  
-    hard: ["artificial intelligence", "machine learning", "cloud computing", "neural networks", "solar system", "university", "computer", "eclipse", "cushion", "hammer", "mirror", "wallet", "curtains" ],
+    easy: ["car", "sun", "hello", "bye", "paper", "ball", "play", "pen", "moon", "copy", "grade", "light", "can", "wifi", "mud"],
+    medium: ["summer", "burn", "winter", "spring", "chat", "porche", "clone", "repo", "material", "colors", "earth", "coffee", "github", "keyboard", "mouse"],
+    hard: ["artificial intelligence", "machine learning", "cloud computing", "neural networks", "solar system", "university", "computer", "eclipse", "cushion", "hammer", "mirror", "wallet", "curtains"]
 };
-
 
 const levelLives = { easy: 7, medium: 5, hard: 4 };
 
-// 2. State
+// 2. Game State
 let currentLevel = "easy";
 let secretWord = "";
 let guessedLetters = [];
 let remainingLives = 8;
 let streak = 0;
-let is2PlayerMode = false;
+let is2PlayerMode = false; // Starts as False so Computer plays first
 
 // 3. DOM Elements
 const wordDisplay = document.getElementById("word-display");
@@ -30,21 +27,23 @@ const resetBtn = document.getElementById("reset-btn");
 const p2Setup = document.getElementById("p2-setup");
 const customInput = document.getElementById("custom-word-input");
 
-// 4. Game Functions
+// 4. Core Game Logic
 function initGame() {
     message.textContent = "";
     guessedLetters = [];
     
+    // Check if we are playing against computer or a 2nd player
     if (!is2PlayerMode) {
         p2Setup.style.display = "none";
+        // Pick random word from your list
         const choices = wordBank[currentLevel];
-        const selected = choices[Math.floor(Math.random() * choices.length)];
-        secretWord = selected.word.toLowerCase();
-        categoryDisplay.textContent = selected.category;
+        secretWord = choices[Math.floor(Math.random() * choices.length)].toLowerCase();
+        categoryDisplay.textContent = "Random";
     } else {
+        // 2-Player setup
         p2Setup.style.display = "flex";
         categoryDisplay.textContent = "Custom";
-        wordDisplay.textContent = "Waiting for word...";
+        wordDisplay.textContent = "Enter a word above!";
         keyboard.innerHTML = "";
         return; 
     }
@@ -58,6 +57,7 @@ function initGame() {
 }
 
 function displayWord() {
+    // This handles both single words and phrases with spaces
     const displayed = secretWord.split("").map(letter => {
         if (letter === " ") return "&nbsp;";
         return guessedLetters.includes(letter) ? letter : "_";
@@ -92,6 +92,7 @@ function handleGuess(letter, button) {
 }
 
 function checkGameStatus() {
+    // Remove spaces to check if all actual letters are guessed
     const cleanWord = secretWord.replace(/\s/g, "");
     const isWon = cleanWord.split("").every(l => guessedLetters.includes(l));
 
@@ -99,13 +100,13 @@ function checkGameStatus() {
         streak++;
         streakDisplay.textContent = streak;
         message.textContent = "🎉 VICTORY!";
-        message.style.color = "var(--neon-green)";
+        message.style.color = "#00ff88"; // Neon Green
         disableKeyboard();
     } else if (remainingLives <= 0) {
         streak = 0;
         streakDisplay.textContent = streak;
-        message.textContent = `💀 GAME OVER! Word: ${secretWord.toUpperCase()}`;
-        message.style.color = "var(--neon-red)";
+        message.textContent = `💀 LOST! Word: ${secretWord.toUpperCase()}`;
+        message.style.color = "#ff3366"; // Neon Red
         disableKeyboard();
     }
 }
@@ -115,10 +116,15 @@ function disableKeyboard() {
     allButtons.forEach(btn => btn.disabled = true);
 }
 
-// 5. Event Listeners
+// 5. Button Listeners
+
+// SET WORD (2-Player Mode)
 document.getElementById("start-p2-btn").onclick = () => {
     const val = customInput.value.trim().toLowerCase();
-    if (val.length < 2) return alert("Word too short!");
+    if (val.length < 2) {
+        alert("Please enter a word longer than 1 letter!");
+        return;
+    }
     secretWord = val;
     p2Setup.style.display = "none";
     customInput.value = "";
@@ -128,6 +134,7 @@ document.getElementById("start-p2-btn").onclick = () => {
     createKeyboard();
 };
 
+// MODE SWITCHES
 document.getElementById("ai-mode-btn").onclick = (e) => {
     is2PlayerMode = false;
     updateModeUI(e.target);
@@ -145,6 +152,7 @@ function updateModeUI(btn) {
     btn.classList.add("active");
 }
 
+// DIFFICULTY SWITCHES
 document.querySelectorAll(".level-btn").forEach(btn => {
     btn.onclick = (e) => {
         document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
@@ -156,5 +164,5 @@ document.querySelectorAll(".level-btn").forEach(btn => {
 
 resetBtn.onclick = initGame;
 
-// Start
-initGame();
+// START THE GAME AUTOMATICALLY
+window.onload = initGame;
