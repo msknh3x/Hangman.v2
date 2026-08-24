@@ -1,0 +1,81 @@
+/* ... All your existing CSS remains here ... */
+
+/* ADDITIONS FOR UPGRADED FEATURES */
+
+.info-box {
+    text-align: left;
+}
+
+.p2-setup {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.p2-setup input {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+}
+
+.mode-btn {
+    background: transparent;
+    border: 1px solid var(--text-muted);
+    color: var(--text-muted);
+    padding: 5px 15px;
+    margin: 0 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+}
+
+.mode-btn.active {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+}
+
+.hint-container {
+    margin-bottom: 20px;
+}
+
+.hint-btn {
+    background: transparent;
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 5px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.hint-btn:hover:not(:disabled) {
+    background: var(--neon-green);
+    color: black;
+}
+
+.hint-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#hint-text {
+    font-size: 0.85rem;
+    color: var(--neon-green);
+    margin-top: 8px;
+    font-style: italic;
+    min-height: 1.2rem;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
