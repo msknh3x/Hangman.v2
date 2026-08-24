@@ -13,8 +13,10 @@
 
         <!-- Mode & Difficulty Selection -->
         <div class="difficulty-container">
-            <button class="mode-btn active" id="ai-mode-btn">VS Computer</button>
-            <button class="mode-btn" id="p2-mode-btn">2-Player</button>
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="ai-mode-btn">VS Computer</button>
+                <button class="mode-btn" id="p2-mode-btn">2-Player</button>
+            </div>
             <hr style="margin: 15px 0; border: 0; border-top: 1px solid var(--border-glow); opacity: 0.3;">
             <p>Difficulty:</p>
             <button class="level-btn active" data-level="easy">Easy</button>
@@ -22,9 +24,9 @@
             <button class="level-btn" data-level="hard">Hard</button>
         </div>
 
-        <!-- 2-Player Input Area -->
+        <!-- 2-Player Input Area (Hidden initially) -->
         <div id="p2-setup" class="p2-setup" style="display: none;">
-            <input type="password" id="custom-word-input" placeholder="Enter secret word...">
+            <input type="password" id="custom-word-input" placeholder="Type secret word...">
             <button id="start-p2-btn">Set Word</button>
         </div>
 
@@ -40,7 +42,7 @@
             </div>
         </div>
 
-        <!-- Secret Word -->
+        <!-- Secret Word Display -->
         <div id="word-display" class="word-display"></div>
 
         <!-- On-Screen Keyboard -->
@@ -55,6 +57,7 @@
         </div>
     </div>
 
+    <!-- Ensure the script name matches your file exactly -->
     <script src="script.js"></script>
 </body>
 </html>
