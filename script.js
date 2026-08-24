@@ -7,9 +7,10 @@ const wordBank = {
     hard: ["artificial intelligence", "machine learning", "cloud computing", "neural networks", "solar system", "university", "computer", "eclipse", "cushion", "hammer", "mirror", "wallet", "curtains" ],
 };
 
+
 const levelLives = { easy: 7, medium: 5, hard: 4 };
 
-// Game State
+// 2. State
 let currentLevel = "easy";
 let secretWord = "";
 let guessedLetters = [];
@@ -17,7 +18,7 @@ let remainingLives = 8;
 let streak = 0;
 let is2PlayerMode = false;
 
-// DOM Elements
+// 3. DOM Elements
 const wordDisplay = document.getElementById("word-display");
 const keyboard = document.getElementById("keyboard");
 const livesCount = document.getElementById("lives-count");
@@ -29,7 +30,7 @@ const resetBtn = document.getElementById("reset-btn");
 const p2Setup = document.getElementById("p2-setup");
 const customInput = document.getElementById("custom-word-input");
 
-// Initialization
+// 4. Game Functions
 function initGame() {
     message.textContent = "";
     guessedLetters = [];
@@ -43,7 +44,7 @@ function initGame() {
     } else {
         p2Setup.style.display = "flex";
         categoryDisplay.textContent = "Custom";
-        wordDisplay.textContent = "Waiting for Host...";
+        wordDisplay.textContent = "Waiting for word...";
         keyboard.innerHTML = "";
         return; 
     }
@@ -99,22 +100,22 @@ function checkGameStatus() {
         streakDisplay.textContent = streak;
         message.textContent = "🎉 VICTORY!";
         message.style.color = "var(--neon-green)";
-        endGame();
+        disableKeyboard();
     } else if (remainingLives <= 0) {
         streak = 0;
         streakDisplay.textContent = streak;
         message.textContent = `💀 GAME OVER! Word: ${secretWord.toUpperCase()}`;
         message.style.color = "var(--neon-red)";
-        endGame();
+        disableKeyboard();
     }
 }
 
-function endGame() {
+function disableKeyboard() {
     const allButtons = keyboard.querySelectorAll("button");
     allButtons.forEach(btn => btn.disabled = true);
 }
 
-// 2-Player Logic
+// 5. Event Listeners
 document.getElementById("start-p2-btn").onclick = () => {
     const val = customInput.value.trim().toLowerCase();
     if (val.length < 2) return alert("Word too short!");
@@ -127,24 +128,33 @@ document.getElementById("start-p2-btn").onclick = () => {
     createKeyboard();
 };
 
-// Mode Toggles
 document.getElementById("ai-mode-btn").onclick = (e) => {
     is2PlayerMode = false;
-    toggleModeBtns(e.target);
+    updateModeUI(e.target);
     initGame();
 };
+
 document.getElementById("p2-mode-btn").onclick = (e) => {
     is2PlayerMode = true;
-    toggleModeBtns(e.target);
+    updateModeUI(e.target);
     initGame();
 };
 
-function toggleModeBtns(activeBtn) {
+function updateModeUI(btn) {
     document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-    activeBtn.classList.add("active");
+    btn.classList.add("active");
 }
 
-// Difficulty buttons
 document.querySelectorAll(".level-btn").forEach(btn => {
     btn.onclick = (e) => {
-        document.querySelectorAl
+        document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+        e.target.classList.add("active");
+        currentLevel = e.target.dataset.level;
+        initGame();
+    };
+});
+
+resetBtn.onclick = initGame;
+
+// Start
+initGame();
